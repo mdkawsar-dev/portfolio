@@ -569,16 +569,35 @@
   }
 
   .text-gradient {
-    color: var(--accent);
+    background: linear-gradient(120deg, var(--accent), var(--accent-2), #38bdf8, var(--accent));
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: gradient-flow 6s ease infinite;
+    }
+  }
+
+  @keyframes gradient-flow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
   }
 
   .hero-role {
+    display: inline-flex;
+    align-items: center;
     font-family: var(--font-mono);
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 500;
     color: var(--accent);
     letter-spacing: 0.02em;
     margin-block-end: 0.9rem;
+    padding: 0.32rem 0.78rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--surface) 84%, transparent);
+    backdrop-filter: blur(8px);
+    border: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
   }
 
   .hero-lead {
@@ -666,10 +685,13 @@
 
   .portrait-frame {
     position: relative;
+    margin: 0.85rem 0.85rem 0;
+    border-radius: calc(var(--radius-lg) - 0.45rem);
     background: radial-gradient(circle at 50% 35%, #0e84c2, #0a3e66);
     overflow: clip;
     aspect-ratio: 1 / 1;
-    border-bottom: 1px solid color-mix(in oklab, white 12%, transparent);
+    border: 1px solid color-mix(in oklab, white 22%, transparent);
+    box-shadow: 0 12px 30px color-mix(in oklab, #0284c7 22%, transparent);
   }
 
   .portrait-img {
@@ -803,7 +825,7 @@
       border-radius: inherit;
       background: radial-gradient(
         420px circle at var(--mx, 50%) var(--my, 50%),
-        color-mix(in oklab, var(--accent) 11%, transparent),
+        color-mix(in oklab, var(--accent) 18%, transparent),
         transparent 60%
       );
       opacity: 0;
@@ -866,8 +888,19 @@
     .hero-copy > *:nth-child(5) { animation-delay: 0.28s; }
     .hero-copy > *:nth-child(6) { animation-delay: 0.34s; }
 
+    @keyframes dossier-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
     .dossier-card {
-      animation: hero-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+      animation:
+        hero-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both,
+        dossier-float 6s ease-in-out 1s infinite;
+    }
+
+    .dossier-card:hover {
+      animation-play-state: running, paused;
     }
   }
 

@@ -83,7 +83,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   </noscript>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script type="module">
     if (!('commandForElement' in HTMLButtonElement.prototype)) {
       import('https://esm.run/invokers-polyfill').catch(() => { });
@@ -91,7 +91,7 @@
   </script>
   <script defer src="vendor/three-bundle.min.js"></script>
   <script defer src="scene3d.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 
 <body>
@@ -173,13 +173,13 @@
 
           <div class="hero-cta">
             <a class="btn btn-primary" href="#projects">
-              Explore selected work
+              View projects
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
             </a>
             <button type="button" class="btn btn-secondary" id="hero-explore-btn">
-              Enter 3D Universe
+              3D Universe
             </button>
             <a class="btn btn-ghost" href="assets/Mahabub_Hasan_Kawsar_Resume.pdf" target="_blank"
               rel="noopener noreferrer">
