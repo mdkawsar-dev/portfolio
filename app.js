@@ -345,4 +345,42 @@
 
     revealTargets.forEach((el) => observer.observe(el));
   }
+
+  // --- 7. Motion Graphics: Scroll Progress Bar, Active Nav & Card Spotlight ---
+  const progressBar = document.createElement('div');
+  progressBar.className = 'scroll-progress';
+  progressBar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(progressBar);
+
+  const navLinks = Array.from(document.querySelectorAll('.nav-list a[href^="#"]'));
+  const navSections = navLinks
+    .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+    .filter((item) => item.section);
+
+  const updateScrollState = () => {
+    const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+    progressBar.style.setProperty('--scroll-progress', progress.toFixed(4));
+
+    const marker = window.scrollY + window.innerHeight * 0.32;
+    let current = null;
+    for (const item of navSections) {
+      if (item.section.offsetTop <= marker) current = item;
+    }
+    navLinks.forEach((l) => l.classList.remove('is-active'));
+    if (current) current.link.classList.add('is-active');
+  };
+
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  updateScrollState();
+
+  if (window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+  }
 })();
