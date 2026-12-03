@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kawsar-portfolio-ten.vercel.app/sitemap.xml

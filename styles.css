@@ -340,6 +340,20 @@
     padding-inline: 0.25rem;
   }
 
+  .brand-logo {
+    display: block;
+    inline-size: 2.15rem;
+    block-size: 2.15rem;
+    border-radius: 0.55rem;
+    flex-shrink: 0;
+  }
+
+  .brand-wordmark {
+    margin-inline-start: 0.55rem;
+    font-size: 1.18rem;
+    letter-spacing: -0.03em;
+  }
+
   .brand-dot {
     color: var(--accent);
   }
@@ -821,13 +835,29 @@
 
   .tag-list li,
   .chip-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    padding: 0.28rem 0.65rem;
+    padding: 0.3rem 0.65rem;
     border-radius: 0.4rem;
     border: 1px solid var(--border);
     background: var(--glass-subtle);
     color: var(--text);
+  }
+
+  .tech-icon {
+    inline-size: 15px;
+    block-size: 15px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  @container style(--color-scheme: dark) {
+    .tech-icon-mono {
+      filter: brightness(0) invert(1);
+    }
   }
 
   .project-actions {
@@ -987,6 +1017,25 @@
     display: grid;
     gap: 1.25rem;
     align-content: start;
+  }
+
+  .community-card {
+    margin-block-start: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .community-copy {
+    max-inline-size: 62ch;
+  }
+
+  .community-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
   }
 
   .timeline-meta {
