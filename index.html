@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem('color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (_) {}
+  </script>
+  <meta name="description" content="Mahabub Hasan Kawsar — Interactive 3D Software Engineering portfolio showcasing cross-platform mobile apps, backend APIs, and applied AI.">
+  <title>Mahabub Hasan Kawsar | 3D Software Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module">
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+      import('https://esm.run/invokers-polyfill').catch(() => {});
+    }
+  </script>
+  <script defer src="vendor/three-bundle.min.js"></script>
+  <script defer src="scene3d.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <canvas id="bg-3d" class="bg-canvas" aria-hidden="true"></canvas>
+  <div id="scene-tooltip" class="scene-tooltip" hidden aria-hidden="true"></div>
+
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Mahabub Hasan Kawsar — Home">
+        <span class="brand-mark" aria-hidden="true">MHK</span>
+        <span class="brand-dot" aria-hidden="true">.</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list" role="list">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#background">Background</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-sm btn-outline cockpit-trigger" id="explore-toggle" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <span>3D Orbit</span>
+        </button>
+
+        <button type="button" class="theme-toggle" id="theme-toggle">
+          <span class="if-light">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+            </svg>
+            <span class="visually-hidden">Switch to </span>Dark<span class="visually-hidden"> theme</span>
+          </span>
+          <span class="if-dark">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+            </svg>
+            <span class="visually-hidden">Switch to </span>Light<span class="visually-hidden"> theme</span>
+          </span>
+        </button>
+
+        <a class="btn btn-sm btn-outline header-resume" href="assets/Mahabub_Hasan_Kawsar_Resume.pdf" target="_blank" rel="noopener noreferrer">
+          Résumé <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="spatial-content">
+    <section class="hero-section shell" aria-labelledby="main-heading">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Gazipur, Dhaka, Bangladesh · Open to SWE &amp; Applied AI roles
+          </p>
+
+          <h1 id="main-heading" tabindex="-1">
+            Mahabub Hasan <span class="text-gradient">Kawsar</span>
+          </h1>
+
+          <p class="hero-role">Software Engineer · Mobile, Backend &amp; Agentic AI</p>
+
+          <p class="hero-lead">
+            Software Engineering undergraduate building cross-platform Flutter applications, Django REST backends, and TensorFlow &amp; LLM-powered systems—from published App Store &amp; Play Store products to real-time networked software.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">
+              Explore selected work
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn-secondary" id="hero-explore-btn">
+              Enter 3D Universe
+            </button>
+            <a class="btn btn-ghost" href="assets/Mahabub_Hasan_Kawsar_Resume.pdf" target="_blank" rel="noopener noreferrer">
+              View résumé <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-ghost" href="assets/Mahabub_Hasan_Kawsar_Resume.pdf" download="Mahabub_Hasan_Kawsar_Resume.pdf">
+              Download PDF <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <dl class="focus-matrix" aria-label="Core engineering focus areas">
+            <div class="focus-item">
+              <dt>Mobile</dt>
+              <dd>Flutter · Dart · Android &amp; iOS · Stripe &amp; Square</dd>
+            </div>
+            <div class="focus-item">
+              <dt>Backend</dt>
+              <dd>Django REST Framework · PostgreSQL · JWT Auth</dd>
+            </div>
+            <div class="focus-item">
+              <dt>Applied &amp; Agentic AI</dt>
+              <dd>TensorFlow CNNs · Tool Design · Structured Outputs · RAG</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="dossier-card" id="dossier-card" aria-label="Engineer dossier">
+          <figure class="portrait-frame">
+            <img
+              class="portrait-img"
+              src="assets/portrait.jpg?v=3"
+              alt="Mahabub Hasan Kawsar in a light grey suit and white collared shirt"
+              width="600"
+              height="600"
+              fetchpriority="high"
+            >
+            <div class="portrait-scrim" aria-hidden="true"></div>
+            <figcaption class="portrait-badge">
+              <span>B.Sc. Software Engineering</span>
+              <strong>NSTU · IIT</strong>
+            </figcaption>
+          </figure>
+
+          <div class="dossier-body">
+            <dl class="dossier-metrics">
+              <div>
+                <dt>Shipped Stores</dt>
+                <dd>iOS &amp; Android</dd>
+              </div>
+              <div>
+                <dt>Internship</dt>
+                <dd>6 Months</dd>
+              </div>
+              <div>
+                <dt>Core Stack</dt>
+                <dd>Flutter · Django</dd>
+              </div>
+              <div>
+                <dt>AI Credentials</dt>
+                <dd>2 Certified</dd>
+              </div>
+            </dl>
+
+            <ul class="social-strip" role="list" aria-label="Direct profiles">
+              <li>
+                <a class="social-btn" href="https://github.com/mdkawsar-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in new tab)">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.4c0-1 .1-1.5-.5-2.1 3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S18 1.5 15 3.3a13 13 0 0 0-6 0C6 1.5 4.9 2 4.9 2a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3.4 9c0 5.2 3.1 6.4 6.1 6.7-.5.5-.6 1.1-.6 2.1V22"/></svg>
+                </a>
+              </li>
+              <li>
+                <a class="social-btn" href="https://www.linkedin.com/in/mahabubhasankawsar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in new tab)">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5v6m0-9v.01M11.5 16.5v-6m0 3a2.75 2.75 0 0 1 5.5 0v3"/></svg>
+                </a>
+              </li>
+              <li>
+                <a class="social-btn" href="mailto:mdkawsarhossain777@gmail.com" aria-label="Send email to mdkawsarhossain777@gmail.com">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </a>
+              </li>
+              <li>
+                <a class="social-btn" href="tel:+8801708389432" aria-label="Call +8801708389432">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section shell" id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">01 / Selected Engineering Work</p>
+          <h2 id="projects-heading">Production software &amp; technical builds.</h2>
+        </div>
+        <p class="section-sub">
+          Hover or focus any build to spotlight its 3D model, or switch into 3D Orbit mode to inspect each sculpture interactively.
+        </p>
+      </div>
+
+      <article class="card featured-project reveal" data-artifact="jjs">
+        <div class="featured-main">
+          <div class="project-meta-row">
+            <span class="project-index">01 · Featured Production App</span>
+            <span class="shipped-pill">Published · App Store &amp; Play Store</span>
+          </div>
+
+          <h3>JJS Firewood Perth — E-Commerce Application</h3>
+
+          <p class="project-summary">
+            Cross-platform mobile commerce application engineered in Flutter &amp; Dart for iOS and Android, supporting secure authentication, end-to-end product ordering, dual payment gateways, automated rewards, and discount redemption.
+          </p>
+
+          <ul class="tag-list" role="list" aria-label="JJS Firewood Perth technologies">
+            <li>Flutter</li>
+            <li>Dart</li>
+            <li>Android &amp; iOS</li>
+            <li>Stripe</li>
+            <li>Square</li>
+            <li>REST APIs</li>
+          </ul>
+
+          <div class="project-actions">
+            <a class="btn btn-primary btn-sm" href="https://apps.apple.com/us/app/jjs-firewood-perth/id6756213648" target="_blank" rel="noopener noreferrer">
+              App Store <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-secondary btn-sm" href="https://play.google.com/store/apps/details?id=com.firewood.perth" target="_blank" rel="noopener noreferrer">
+              Play Store <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="btn btn-ghost btn-sm" command="show-modal" commandfor="modal-jjs">
+              Case Breakdown
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm inspect-3d-btn" data-focus="jjs">
+              Focus 3D Model
+            </button>
+          </div>
+        </div>
+
+        <div class="featured-specs" aria-label="Delivered system capabilities">
+          <h4>Delivered Capabilities</h4>
+          <ul class="spec-list">
+            <li>
+              <strong>Dual Payment Processing</strong>
+              <span>Integrated both Stripe and Square checkout flows for reliable customer transactions.</span>
+            </li>
+            <li>
+              <strong>Customer Lifecycle &amp; Auth</strong>
+              <span>Built user authentication, product ordering workflows, and order history tracking.</span>
+            </li>
+            <li>
+              <strong>Automated Rewards Engine</strong>
+              <span>Implemented automated rewards and discount redemption tied to backend APIs.</span>
+            </li>
+            <li>
+              <strong>Multi-Platform Release</strong>
+              <span>Delivered unified responsive mobile UI deployed across Apple App Store and Google Play.</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="projects-grid">
+        <article class="card project-card reveal" data-artifact="plantica">
+          <div class="project-meta-row">
+            <span class="project-index">02 · Full-Stack &amp; AI</span>
+            <span class="domain-tag">Agriculture</span>
+          </div>
+          <h3>Plantica — Smart Agriculture Platform</h3>
+          <p class="project-summary">
+            AI-powered farming ecosystem combining a Flutter mobile client, Django REST &amp; PostgreSQL backend with JWT authentication, and a TensorFlow transfer-learning CNN for plant disease detection—paired with Bengali voice assistance, weather updates, marketplace, and farm management tools.
+          </p>
+          <ul class="tag-list" role="list" aria-label="Plantica technologies">
+            <li>Flutter</li>
+            <li>Django REST</li>
+            <li>PostgreSQL</li>
+            <li>JWT</li>
+            <li>TensorFlow CNN</li>
+          </ul>
+          <div class="project-actions">
+            <a class="btn btn-secondary btn-sm" href="https://github.com/mdkawsar-dev/plantica_backend_withai" target="_blank" rel="noopener noreferrer">
+              Backend Repo <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="btn btn-ghost btn-sm" command="show-modal" commandfor="modal-plantica">
+              Architecture
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm inspect-3d-btn" data-focus="plantica">
+              Focus 3D
+            </button>
+          </div>
+        </article>
+
+        <article class="card project-card reveal" data-artifact="doodlejump">
+          <div class="project-meta-row">
+            <span class="project-index">03 · Networking &amp; Desktop</span>
+            <span class="domain-tag">Multiplayer Game</span>
+          </div>
+          <h3>Doodle Jump — Multiplayer Java Game</h3>
+          <p class="project-summary">
+            Real-time 2D platform game built in Java Swing &amp; AWT featuring a custom 60 FPS physics and collision loop, dynamic difficulty scaling, sound playback, and Host-Client TCP socket multiplayer communication with synchronized dual scoreboards.
+          </p>
+          <ul class="tag-list" role="list" aria-label="Doodle Jump technologies">
+            <li>Java</li>
+            <li>Swing &amp; AWT</li>
+            <li>TCP Sockets</li>
+            <li>60 FPS Engine</li>
+          </ul>
+          <div class="project-actions">
+            <a class="btn btn-secondary btn-sm" href="https://github.com/mdkawsar-dev/DoodleJumpGame" target="_blank" rel="noopener noreferrer">
+              Source Code <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="btn btn-ghost btn-sm" command="show-modal" commandfor="modal-doodlejump">
+              Architecture
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm inspect-3d-btn" data-focus="doodlejump">
+              Focus 3D
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="skills" aria-labelledby="skills-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">02 / Technical Toolkit</p>
+          <h2 id="skills-heading">Languages, frameworks &amp; AI systems.</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter skill domains">
+          <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter="app-backend" aria-pressed="false">Mobile &amp; Backend</button>
+          <button type="button" class="filter-chip" data-filter="ai-ml" aria-pressed="false">Agentic AI &amp; ML</button>
+          <button type="button" class="filter-chip" data-filter="cs-tools" aria-pressed="false">CS &amp; Tooling</button>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skills-grid">
+        <article class="card skill-card reveal" data-category="cs-tools">
+          <div class="skill-head">
+            <span class="skill-code">01</span>
+            <h3>Programming &amp; Core CS</h3>
+          </div>
+          <ul class="chip-list" role="list">
+            <li>Python</li>
+            <li>Java</li>
+            <li>Dart</li>
+            <li>C</li>
+            <li>C++</li>
+            <li>OOP</li>
+            <li>Data Structures</li>
+            <li>Algorithms</li>
+          </ul>
+        </article>
+
+        <article class="card skill-card reveal" data-category="app-backend">
+          <div class="skill-head">
+            <span class="skill-code">02</span>
+            <h3>Mobile Development</h3>
+          </div>
+          <ul class="chip-list" role="list">
+            <li>Flutter</li>
+            <li>Android</li>
+            <li>iOS</li>
+            <li>Firebase</li>
+            <li>Responsive UI</li>
+          </ul>
+        </article>
+
+        <article class="card skill-card reveal" data-category="app-backend">
+          <div class="skill-head">
+            <span class="skill-code">03</span>
+            <h3>Backend &amp; Databases</h3>
+          </div>
+          <ul class="chip-list" role="list">
+            <li>Django</li>
+            <li>Django REST Framework</li>
+            <li>REST APIs</li>
+            <li>JWT Authentication</li>
+            <li>PostgreSQL</li>
+            <li>MySQL</li>
+            <li>Firestore</li>
+          </ul>
+        </article>
+
+        <article class="card skill-card reveal" data-category="ai-ml">
+          <div class="skill-head">
+            <span class="skill-code">04</span>
+            <h3>Machine Learning</h3>
+          </div>
+          <ul class="chip-list" role="list">
+            <li>TensorFlow</li>
+            <li>CNN</li>
+            <li>Transfer Learning</li>
+            <li>Image Classification</li>
+          </ul>
+        </article>
+
+        <article class="card skill-card reveal" data-category="ai-ml">
+          <div class="skill-head">
+            <span class="skill-code">05</span>
+            <h3>Agentic AI &amp; Automation</h3>
+          </div>
+          <ul class="chip-list" role="list">
+            <li>AI Agent Architecture</li>
+            <li>LLM Integration</li>
+            <li>Function Calling</li>
+            <li>Prompt Engineering</li>
+            <li>Tool Design</li>
+            <li>Context Management</li>
+            <li>JSON Schema</li>
+            <li>Structured Outputs</li>
+            <li>LiteLLM</li>
+            <li>LangChain</li>
+            <li>RAG</li>
+            <li>n8n (Foundational)</li>
+          </ul>
+        </article>
+
+        <article class="card skill-card reveal" data-category="cs-tools">
+          <div class="skill-head">
+            <span class="skill-code">06</span>
+            <h3>Software Engineering &amp; Tools</h3>
+          </div>
+          <ul class="chip-list" role="list">
+            <li>SDLC</li>
+            <li>Design Patterns</li>
+            <li>UML</li>
+            <li>Software Testing</li>
+            <li>Requirements Engineering</li>
+            <li>Git &amp; GitHub</li>
+            <li>VS Code</li>
+            <li>Android Studio</li>
+            <li>Google Colab</li>
+            <li>Antigravity</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="background" aria-labelledby="background-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">03 / Experience, Education &amp; Credentials</p>
+          <h2 id="background-heading">Background &amp; continuous learning.</h2>
+        </div>
+      </div>
+
+      <div class="background-grid">
+        <div class="background-col">
+          <article class="card timeline-card reveal">
+            <div class="timeline-meta">
+              <span class="meta-badge">Professional Experience</span>
+              <span class="meta-period">6 Months · Remote</span>
+            </div>
+            <h3>Java Development Intern</h3>
+            <p class="org-name">Oasis Infobyte</p>
+            <p class="card-copy">
+              Applied object-oriented Java engineering principles across remote internship tasks, strengthening desktop/backend logic, structured problem solving, and collaborative Git workflows.
+            </p>
+          </article>
+
+          <article class="card timeline-card reveal">
+            <div class="timeline-meta">
+              <span class="meta-badge">Undergraduate Degree</span>
+            </div>
+            <h3>B.Sc. in Software Engineering</h3>
+            <p class="org-name">Institute of Information Technology (IIT)<br>Noakhali Science and Technology University (NSTU)</p>
+            <p class="card-copy">
+              Core academic training in SDLC, design patterns, UML modeling, software testing, requirements engineering, data structures, and algorithms.
+            </p>
+          </article>
+        </div>
+
+        <div class="background-col">
+          <article class="card cert-card reveal">
+            <div class="timeline-meta">
+              <span class="meta-badge">Certification</span>
+              <span class="meta-period">Nov 2026</span>
+            </div>
+            <h3>AI Agents and Agentic AI with Python &amp; Generative AI</h3>
+            <p class="org-name">Vanderbilt University</p>
+            <div class="credential-row">
+              <code class="credential-id">Credential ID: SPRRAFT8XUFX</code>
+              <button type="button" class="btn btn-ghost btn-xs copy-btn" data-copy="SPRRAFT8XUFX" data-copy-label="Credential ID">
+                Copy ID
+              </button>
+            </div>
+          </article>
+
+          <article class="card cert-card reveal">
+            <div class="timeline-meta">
+              <span class="meta-badge">Certification</span>
+              <span class="meta-period">Sep 2026</span>
+            </div>
+            <h3>AI Navigator – 2026</h3>
+            <p class="org-name">AI FOR ALL</p>
+            <p class="card-copy">
+              Foundational mastery of modern AI workflows, prompt engineering, and applied generative AI capabilities.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="contact" aria-labelledby="contact-heading">
+      <article class="card contact-panel reveal">
+        <div class="contact-copy">
+          <p class="section-eyebrow">04 / Contact</p>
+          <h2 id="contact-heading">Let’s build practical software together.</h2>
+          <p>
+            Open to software engineering internships, mobile/backend roles, and applied AI collaborations. Based in Gazipur, Dhaka, Bangladesh and ready for remote or on-site teams.
+          </p>
+
+          <dl class="contact-direct">
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href="mailto:mdkawsarhossain777@gmail.com">mdkawsarhossain777@gmail.com</a>
+                <button type="button" class="btn btn-ghost btn-xs copy-btn" data-copy="mdkawsarhossain777@gmail.com" data-copy-label="Email address">
+                  Copy
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd>
+                <a href="tel:+8801708389432">+880 1708-389432</a>
+                <button type="button" class="btn btn-ghost btn-xs copy-btn" data-copy="+8801708389432" data-copy-label="Phone number">
+                  Copy
+                </button>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:mdkawsarhossain777@gmail.com">
+            Email me <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/mahabubhasankawsar" target="_blank" rel="noopener noreferrer">
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/mdkawsar-dev" target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-ghost" href="assets/Mahabub_Hasan_Kawsar_Resume.pdf" download="Mahabub_Hasan_Kawsar_Resume.pdf">
+            Download Résumé <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <p>Mahabub Hasan Kawsar · Software Engineer</p>
+    <div class="footer-links">
+      <a href="#top">Back to top ↑</a>
+      <a href="assets/Mahabub_Hasan_Kawsar_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé PDF ↗</a>
+    </div>
+  </footer>
+
+  <!-- Floating 3D Cockpit Controls (Always keyboard-accessible + WCAG 2.2.2 Pause mechanism) -->
+  <aside class="cockpit-dock" aria-label="3D Scene Controls">
+    <div class="cockpit-presets" role="group" aria-label="3D Camera Focus">
+      <button type="button" class="cockpit-pill" data-focus="core" aria-pressed="true">Core</button>
+      <button type="button" class="cockpit-pill" data-focus="jjs" aria-pressed="false">01 Mobile</button>
+      <button type="button" class="cockpit-pill" data-focus="plantica" aria-pressed="false">02 Plantica</button>
+      <button type="button" class="cockpit-pill" data-focus="doodlejump" aria-pressed="false">03 Game</button>
+    </div>
+    <button type="button" class="cockpit-pill cockpit-exit" id="exit-explore-btn">Exit 3D</button>
+    <button type="button" class="cockpit-pill" id="motion-toggle">Pause 3D</button>
+  </aside>
+
+  <!-- Case Study Modals (Native <dialog> with light dismiss) -->
+  <dialog class="case-dialog" id="modal-jjs" closedby="any" aria-labelledby="modal-jjs-title">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div>
+          <p class="dialog-kicker">01 · Shipped E-Commerce App</p>
+          <h1 id="modal-jjs-title">JJS Firewood Perth</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn btn-ghost btn-sm dialog-close" autofocus aria-label="Close JJS Firewood Perth case breakdown">
+            Close ✕
+          </button>
+        </form>
+      </header>
+      <div class="dialog-body">
+        <p>
+          Developed a cross-platform mobile commerce application in Flutter and Dart serving live iOS and Android users on both the Apple App Store and Google Play Store.
+        </p>
+        <h2>Architecture &amp; Engineering Scope</h2>
+        <ul class="dialog-list">
+          <li><strong>Mobile Client:</strong> Unified Flutter &amp; Dart codebase with responsive UI layouts across iOS and Android devices.</li>
+          <li><strong>Payments &amp; Checkout:</strong> Integrated both Stripe and Square payment flows alongside product ordering and order history tracking.</li>
+          <li><strong>Loyalty &amp; Backend APIs:</strong> Built automated rewards calculation and discount redemption synchronized with backend REST APIs and user authentication.</li>
+        </ul>
+      </div>
+      <footer class="dialog-foot">
+        <a class="btn btn-primary btn-sm" href="https://apps.apple.com/us/app/jjs-firewood-perth/id6756213648" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+        <a class="btn btn-secondary btn-sm" href="https://play.google.com/store/apps/details?id=com.firewood.perth" target="_blank" rel="noopener noreferrer">Play Store ↗</a>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="case-dialog" id="modal-plantica" closedby="any" aria-labelledby="modal-plantica-title">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div>
+          <p class="dialog-kicker">02 · Applied AI &amp; Full-Stack Platform</p>
+          <h1 id="modal-plantica-title">Plantica — Smart Agriculture Platform</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn btn-ghost btn-sm dialog-close" autofocus aria-label="Close Plantica architecture notes">
+            Close ✕
+          </button>
+        </form>
+      </header>
+      <div class="dialog-body">
+        <p>
+          End-to-end agricultural platform designed for accessibility and real-world utility—pairing mobile diagnosis and localized Bengali voice assistance with a secure Django REST API backend.
+        </p>
+        <h2>Architecture &amp; Engineering Scope</h2>
+        <ul class="dialog-list">
+          <li><strong>Deep Learning Pipeline:</strong> Trained a plant disease image classification model using TensorFlow, CNNs, and transfer learning.</li>
+          <li><strong>Backend &amp; Security:</strong> Engineered Django REST Framework services backed by PostgreSQL and stateless JWT authentication.</li>
+          <li><strong>Mobile &amp; Domain UX:</strong> Integrated Bengali voice assistance, weather feeds, marketplace listings, and farm management workflows in Flutter.</li>
+        </ul>
+      </div>
+      <footer class="dialog-foot">
+        <a class="btn btn-primary btn-sm" href="https://github.com/mdkawsar-dev/plantica_backend_withai" target="_blank" rel="noopener noreferrer">View Backend Repo ↗</a>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="case-dialog" id="modal-doodlejump" closedby="any" aria-labelledby="modal-doodlejump-title">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div>
+          <p class="dialog-kicker">03 · Real-Time Desktop Networking</p>
+          <h1 id="modal-doodlejump-title">Doodle Jump — Multiplayer Java Game</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn btn-ghost btn-sm dialog-close" autofocus aria-label="Close Doodle Jump architecture notes">
+            Close ✕
+          </button>
+        </form>
+      </header>
+      <div class="dialog-body">
+        <p>
+          2D arcade platformer engineered from scratch with Java, Swing, and AWT supporting both solo play and real-time 2-player Host-Client TCP socket sessions.
+        </p>
+        <h2>Architecture &amp; Engineering Scope</h2>
+        <ul class="dialog-list">
+          <li><strong>60 FPS Physics &amp; Collision Loop:</strong> Implemented gravity, velocity-driven jump physics, dynamic platform generation, progressive difficulty, and collision handling.</li>
+          <li><strong>TCP Socket Multiplayer:</strong> Built a Host-Client networking layer on port <code>12345</code> synchronizing game state and dual player scoreboards in real time.</li>
+          <li><strong>Audio &amp; Mode Switching:</strong> Added WAV sound effects and mode selection between single-player and networked multiplayer.</li>
+        </ul>
+      </div>
+      <footer class="dialog-foot">
+        <a class="btn btn-primary btn-sm" href="https://github.com/mdkawsar-dev/DoodleJumpGame" target="_blank" rel="noopener noreferrer">View Source Code ↗</a>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="toast-region" role="status" aria-live="polite" aria-atomic="true" id="toast-status"></div>
+</body>
+</html>
