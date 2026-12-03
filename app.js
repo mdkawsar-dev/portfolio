@@ -17,30 +17,22 @@
 
   function applyScheme(value) {
     if (metaScheme) {
-      metaScheme.content = value ?? 'light dark';
+      metaScheme.content = value ?? 'light';
     }
     window.PORTFOLIO_3D?.applyThemePalette();
   }
 
   function getRenderedScheme() {
-    return getStoredScheme() ?? (darkMedia.matches ? 'dark' : 'light');
+    return getStoredScheme() ?? 'light';
   }
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       const target = getRenderedScheme() === 'dark' ? 'light' : 'dark';
-      const systemScheme = darkMedia.matches ? 'dark' : 'light';
       try {
-        if (target === systemScheme) {
-          localStorage.removeItem('color-scheme');
-          applyScheme(null);
-        } else {
-          localStorage.setItem('color-scheme', target);
-          applyScheme(target);
-        }
-      } catch (_) {
-        applyScheme(target === systemScheme ? null : target);
-      }
+        localStorage.setItem('color-scheme', target);
+      } catch (_) {}
+      applyScheme(target);
     });
   }
 

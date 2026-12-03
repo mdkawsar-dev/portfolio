@@ -4,11 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <script>
     try {
       const savedScheme = localStorage.getItem('color-scheme');
-      if (savedScheme === 'light' || savedScheme === 'dark') {
+      if (savedScheme === 'dark' || savedScheme === 'light') {
         document.querySelector('meta[name="color-scheme"]').content = savedScheme;
       }
     } catch (_) { }
@@ -83,7 +83,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   </noscript>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script type="module">
     if (!('commandForElement' in HTMLButtonElement.prototype)) {
       import('https://esm.run/invokers-polyfill').catch(() => { });
@@ -91,7 +91,7 @@
   </script>
   <script defer src="vendor/three-bundle.min.js"></script>
   <script defer src="scene3d.js"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 
 <body>
@@ -117,14 +117,6 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-sm btn-outline cockpit-trigger" id="explore-toggle" aria-pressed="false">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2 2 7l10 5 10-5-10-5Z" />
-            <path d="m2 17 10 5 10-5M2 12l10 5 10-5" />
-          </svg>
-          <span>3D Orbit</span>
-        </button>
-
         <button type="button" class="theme-toggle" id="theme-toggle">
           <span class="if-light">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -178,10 +170,7 @@
                 <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
             </a>
-            <button type="button" class="btn btn-secondary" id="hero-explore-btn">
-              3D Universe
-            </button>
-            <a class="btn btn-ghost" href="assets/Mahabub_Hasan_Kawsar_Resume.pdf" target="_blank"
+            <a class="btn btn-secondary" href="assets/Mahabub_Hasan_Kawsar_Resume.pdf" target="_blank"
               rel="noopener noreferrer">
               View résumé <span aria-hidden="true">↗</span>
             </a>
@@ -859,15 +848,8 @@
     </div>
   </footer>
 
-  <!-- Floating 3D Cockpit Controls (Always keyboard-accessible + WCAG 2.2.2 Pause mechanism) -->
+  <!-- Floating 3D Motion Control (WCAG 2.2.2 Pause mechanism) -->
   <aside class="cockpit-dock" aria-label="3D Scene Controls">
-    <div class="cockpit-presets" role="group" aria-label="3D Camera Focus">
-      <button type="button" class="cockpit-pill" data-focus="core" aria-pressed="true">Core</button>
-      <button type="button" class="cockpit-pill" data-focus="jjs" aria-pressed="false">01 Mobile</button>
-      <button type="button" class="cockpit-pill" data-focus="plantica" aria-pressed="false">02 Plantica</button>
-      <button type="button" class="cockpit-pill" data-focus="doodlejump" aria-pressed="false">03 Game</button>
-    </div>
-    <button type="button" class="cockpit-pill cockpit-exit" id="exit-explore-btn">Exit 3D</button>
     <button type="button" class="cockpit-pill" id="motion-toggle">Pause 3D</button>
   </aside>
 

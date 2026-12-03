@@ -1309,21 +1309,18 @@
   .cockpit-dock {
     position: fixed;
     inset-block-end: 1rem;
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
+    inset-inline-end: 1.25rem;
     z-index: 26;
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 0.35rem;
-    max-inline-size: calc(100% - 1.5rem);
-    padding: 0.4rem;
+    padding: 0.35rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border);
     background: var(--glass-surface);
     backdrop-filter: blur(18px);
-    box-shadow: 0 12px 36px color-mix(in oklab, black 28%, transparent);
+    box-shadow: 0 12px 36px color-mix(in oklab, black 22%, transparent);
   }
 
   .cockpit-presets {
